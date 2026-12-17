@@ -3,6 +3,7 @@ import { Montserrat, Nunito } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { ScrollFx } from "@/components/ScrollFx";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { siteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -15,7 +16,7 @@ const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700"], varia
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Diamond Tools Manufacturer in India | Rudra Diamond Tools",
+    default: "Diamond Tools Manufacturer & Exporter in India | Rudra Diamond Tools",
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -40,15 +41,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2a348d",
+  themeColor: "#0b0f2e",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${montserrat.variable} ${nunito.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${nunito.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Enables scroll-reveal styles only when JS runs, so content is never hidden from crawlers or no-JS users. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('fx')" }} />
+      </head>
       <body>
+        <ScrollFx />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

@@ -31,3 +31,36 @@ export const homeFaqs = [
   { q: "Can I buy Rudra products online?", a: "Yes. Several Rudra products are available on our Amazon store, and you can order directly from us by phone, WhatsApp or email for bulk and custom requirements." },
   { q: "Do you offer laser marking and engraving?", a: "Yes. Vishwa Engineering offers laser engraving, laser marking and laser marking job works for jewellery and industrial customers." },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Export / international buyer content                                */
+/* ------------------------------------------------------------------ */
+
+export const globalReasons = [
+  { icon: "factory", title: "Direct from the manufacturer", text: "Buy straight from our Navsari workshop — no traders in between, so you get factory pricing and a direct line to the people who make your tools." },
+  { icon: "file", title: "Registered exporter", text: "GST-registered Indian company holding a DGFT Import Export Code (IEC), so every shipment leaves with proper commercial invoicing and export paperwork." },
+  { icon: "laser", title: "OEM & private label", text: "In-house laser marking lets us engrave your logo, brand or part numbers on sieves, tweezers and loupes for your own private-label range." },
+  { icon: "quality", title: "Checked before dispatch", text: "Every piece is inspected for finish, mesh accuracy and function before it is packed — the same standard we have kept since 1995." },
+  { icon: "package", title: "Export-grade packaging", text: "Tools are individually protected and carton-packed for long-distance freight and courier handling, so they arrive bench-ready." },
+  { icon: "globe", title: "Clear, fast communication", text: "Quotations and updates in English by email or WhatsApp, with photos of your order before it ships." },
+] as const;
+
+export const exportSteps = [
+  { title: "Send your requirement", text: "Share the products, sizes, quantities and destination country using the enquiry form, email or WhatsApp." },
+  { title: "Receive a quotation", text: "We reply with pricing, packing details and lead time. Samples can be arranged for new buyers." },
+  { title: "Confirm your order", text: "Approve the proforma invoice and any branding or customisation, such as laser-marked logos." },
+  { title: "Manufacturing & quality check", text: "Your order is made in our workshop and every piece is inspected before packing. Photos are shared on request." },
+  { title: "Export packing & documents", text: "Goods are packed for international transit and shipped with a commercial invoice, packing list and the documents your country requires." },
+  { title: "Dispatch & tracking", text: "We hand over to your chosen courier or freight forwarder and share tracking details until delivery." },
+] as const;
+
+export const diamondHubs = ["Antwerp", "Dubai", "Hong Kong", "Tel Aviv", "New York", "Bangkok", "Ramat Gan", "Mumbai"] as const;
+
+export const exportFaqs = [
+  { q: "Do you export diamond tools outside India?", a: "Yes. Vishwa Engineering is a registered exporter with an Import Export Code (IEC). We supply diamond sieves, loupes, tweezers, ring sizers and other tools to buyers outside India and quote delivery to your country." },
+  { q: "What is the minimum order quantity for wholesale or export?", a: "It depends on the product and any customisation. Tell us the items and quantities you need and we will confirm the minimum quantity and best price in our quotation." },
+  { q: "Can you put our brand or logo on the tools (OEM / private label)?", a: "Yes. With in-house laser marking we can engrave your logo, brand name or codes on suitable tools such as sieves, tweezers and loupes for private-label supply." },
+  { q: "How are international orders shipped?", a: "We pack each order for international transit and ship through courier or air/sea freight as agreed, or hand over to your own freight forwarder. Shipping terms and costs are confirmed in the quotation." },
+  { q: "Which documents come with an export shipment?", a: "Each export shipment is sent with a commercial invoice and packing list. Other documents your country requires, such as a certificate of origin, can be arranged on request." },
+  { q: "Can I get samples before placing a bulk order?", a: "Yes, samples can be arranged for new buyers so you can check quality before ordering in bulk. Contact us with the products you want to evaluate." },
+];

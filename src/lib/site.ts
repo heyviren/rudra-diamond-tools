@@ -69,5 +69,6 @@ export const nav = [
   { label: "About Us", href: "/about-us/" },
   { label: "Products", href: "/products/" },
   { label: "Services", href: "/services/" },
+  { label: "Global Buyers", href: "/export/" },
   { label: "Contact Us", href: "/contact-us/" },
 ] as const;

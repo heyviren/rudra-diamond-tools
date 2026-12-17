@@ -24,8 +24,9 @@ export function Header() {
             <a className="topbar__item" href={site.mapsUrl} target="_blank" rel="noopener">
               <Icon name="pin" /> Navsari, Gujarat, India
             </a>
-            <span className="topbar__item topbar__hide-sm">GSTIN: {site.gstin}</span>
-            <span className="topbar__item topbar__hide-sm">IEC: {site.iec}</span>
+            <span className="topbar__item topbar__hide-sm">
+              <Icon name="globe" /> Manufacturer &amp; exporter · shipping worldwide
+            </span>
           </div>
           <div className="topbar__group">
             <a className="topbar__item topbar__hide-sm" href={site.amazonStore} target="_blank" rel="noopener sponsored">
@@ -72,8 +73,8 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/contact-us/" className="btn btn--accent nav__cta">
-              Get a Quote
+            <Link href="/contact-us/#enquiry" className="btn btn--accent nav__cta">
+              Request a Quote
             </Link>
           </nav>
         </div>

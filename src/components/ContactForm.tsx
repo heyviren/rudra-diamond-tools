@@ -11,7 +11,17 @@ import { WhatsAppIcon } from "./Icon";
  * opens WhatsApp (or the visitor's email app). No backend or third-party
  * form service required. Swap `send` for an API route later if preferred.
  */
-export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string }) {
+const buyerTypes = [
+  "Importer / Distributor",
+  "Wholesaler / Trader",
+  "Jewellery brand (OEM / private label)",
+  "Diamond manufacturer",
+  "Gem laboratory",
+  "Jeweller / Retailer",
+  "Other",
+];
+
+export function ContactForm({ defaultInterest = "", defaultBuyer = "" }: { defaultInterest?: string; defaultBuyer?: string }) {
 
   function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -21,10 +31,13 @@ export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string
     const get = (k: string) => String(f.get(k) ?? "").trim();
     const body = [
       `Name: ${get("name")}`,
-      `Phone: ${get("phone")}`,
+      get("company") && `Company: ${get("company")}`,
+      get("buyer") && `Business type: ${get("buyer")}`,
+      `Phone / WhatsApp: ${get("phone")}`,
       get("email") && `Email: ${get("email")}`,
-      get("city") && `City / Country: ${get("city")}`,
+      get("city") && `Country / City: ${get("city")}`,
       get("interest") && `Interested in: ${get("interest")}`,
+      get("qty") && `Approx. quantity: ${get("qty")}`,
       "",
       get("message"),
     ]
@@ -39,11 +52,11 @@ export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string
   }
 
   return (
-    <form className="form" onSubmit={send} aria-labelledby="enquiry-title">
+    <form className="form" id="enquiry" onSubmit={send} aria-labelledby="enquiry-title">
       <h2 id="enquiry-title" className="mt-0">
-        Send an enquiry
+        Request a quotation
       </h2>
-      <p className="muted">Tell us what you need — product, quantity and destination — and we&apos;ll reply with a quotation.</p>
+      <p className="muted">Tell us the products, quantity and destination country — we&apos;ll reply with pricing, packing and lead time.</p>
       <div className="form__row">
         <div className="field">
           <label htmlFor="cf-name">Full name *</label>
@@ -60,10 +73,26 @@ export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string
           <input id="cf-email" name="email" type="email" autoComplete="email" />
         </div>
         <div className="field">
-          <label htmlFor="cf-city">City / Country</label>
-          <input id="cf-city" name="city" autoComplete="address-level2" />
+          <label htmlFor="cf-city">Country / City *</label>
+          <input id="cf-city" name="city" required autoComplete="country-name" placeholder="e.g. Belgium, Antwerp" />
         </div>
       </div>
+      <div className="form__row">
+        <div className="field">
+          <label htmlFor="cf-company">Company</label>
+          <input id="cf-company" name="company" autoComplete="organization" />
+        </div>
+        <div className="field">
+          <label htmlFor="cf-buyer">Business type</label>
+          <select id="cf-buyer" name="buyer" defaultValue={defaultBuyer}>
+            <option value="">Select…</option>
+            {buyerTypes.map((b) => (
+              <option key={b}>{b}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="form__row">
       <div className="field">
         <label htmlFor="cf-interest">Interested in</label>
         <select id="cf-interest" name="interest" defaultValue={defaultInterest}>
@@ -81,8 +110,13 @@ export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string
         </select>
       </div>
       <div className="field">
+        <label htmlFor="cf-qty">Approx. quantity</label>
+        <input id="cf-qty" name="qty" placeholder="e.g. 200 pcs / 10 sets" />
+      </div>
+      </div>
+      <div className="field">
         <label htmlFor="cf-message">Message *</label>
-        <textarea id="cf-message" name="message" rows={5} required />
+        <textarea id="cf-message" name="message" rows={4} required placeholder="Sizes, branding / logo needs, delivery timeline…" />
       </div>
       <div className="btn-row">
         <button type="submit" className="btn btn--accent" value="whatsapp">
