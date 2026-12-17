@@ -1,0 +1,181 @@
+import type { Metadata } from "next";
+import { absoluteUrl, site, type Address } from "./site";
+import type { Faq, Product } from "@/data/products";
+import type { Service } from "@/data/services";
+
+interface PageSeo {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  image?: string;
+  /** Use the title as-is, without the "| Rudra Diamond Tools" template. */
+  absoluteTitle?: boolean;
+}
+
+/** Builds complete per-page metadata: canonical, Open Graph, Twitter, keywords. */
+export function buildMetadata({ title, description, path, keywords, image, absoluteTitle = true }: PageSeo): Metadata {
+  const url = absoluteUrl(path);
+  const images = image ? [{ url: image, alt: title }] : undefined;
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      url,
+      title,
+      description,
+      siteName: site.name,
+      locale: "en_IN",
+      ...(images && { images }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(image && { images: [image] }),
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* JSON-LD structured data (schema.org)                                */
+/* ------------------------------------------------------------------ */
+
+const ORG_ID = `${site.url}/#organization`;
+const WEBSITE_ID = `${site.url}/#website`;
+
+const postal = (a: Address) => ({
+  "@type": "PostalAddress",
+  streetAddress: a.street,
+  addressLocality: a.city,
+  addressRegion: a.region,
+  postalCode: a.postalCode,
+  addressCountry: a.country,
+});
+
+/** Organization + LocalBusiness (manufacturer) + WebSite — rendered on every page. */
+export function siteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "LocalBusiness"],
+        "@id": ORG_ID,
+        name: site.legalName,
+        alternateName: [site.name, "Rudra", "Vishwa Engineering Navsari"],
+        description: site.description,
+        url: site.url,
+        logo: { "@type": "ImageObject", url: absoluteUrl(site.logo) },
+        image: absoluteUrl("/images/hero-diamond-tools.webp"),
+        foundingDate: String(site.foundingYear),
+        email: site.email,
+        telephone: site.phones[0].tel,
+        taxID: site.gstin,
+        address: postal(site.workshop),
+        hasMap: site.mapsUrl,
+        areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+        knowsAbout: ["Diamond sieves", "Diamond grading tools", "Gemstone inspection tools", "Laser marking", "Laser engraving"],
+        contactPoint: site.phones.map((p) => ({
+          "@type": "ContactPoint",
+          telephone: p.tel,
+          contactType: "sales",
+          areaServed: "IN",
+        })),
+        brand: { "@type": "Brand", name: site.brand, logo: absoluteUrl(site.logo) },
+        sameAs: [site.social.facebook, site.social.instagram],
+        department: [
+          { "@type": "LocalBusiness", name: `${site.legalName} – Office`, address: postal(site.office), telephone: site.phones[1].tel },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: site.url,
+        name: site.name,
+        publisher: { "@id": ORG_ID },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: absoluteUrl(it.path),
+    })),
+  };
+}
+
+export function productJsonLd(p: Product) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${absoluteUrl(`/product/${p.slug}/`)}#product`,
+    name: p.name,
+    description: p.metaDescription,
+    url: absoluteUrl(`/product/${p.slug}/`),
+    image: p.images.map((i) => absoluteUrl(i.src)),
+    category: p.category,
+    brand: { "@type": "Brand", name: site.brand },
+    manufacturer: { "@id": ORG_ID },
+    countryOfOrigin: "IN",
+    keywords: p.keywords.join(", "),
+  };
+}
+
+export function serviceJsonLd(s: Service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    serviceType: s.name,
+    description: s.metaDescription,
+    url: absoluteUrl(`/service/${s.slug}/`),
+    image: absoluteUrl(s.image.src),
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "India" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${s.name} options`,
+      itemListElement: s.offerings.map((o) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: o.title, description: o.text },
+      })),
+    },
+  };
+}
+
+export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absoluteUrl(it.path),
+      name: it.name,
+    })),
+  };
+}
+
+export function faqJsonLd(faqs: Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
