@@ -198,14 +198,12 @@ export function GlobalReach({ headingId = "reach-title" }: { headingId?: string 
           </h2>
           <p>
             Navsari sits beside Surat, the world&apos;s largest diamond-cutting centre. We build our tools for that same
-            demanding trade. We <strong>already export to Thailand and Russia</strong>, and quote delivery to any country
-            — including the major diamond-trading markets:
+            demanding trade — and quote delivery to any country, including:
           </p>
           <ul className="hub-list">
             {exportMarkets.map((m, i) => (
-              <li key={m.name} data-reveal="zoom" style={delay(i, 60)} className={"current" in m ? "is-current" : undefined}>
+              <li key={m.name} data-reveal="zoom" style={delay(i, 60)}>
                 <span aria-hidden="true">{m.flag}</span> {m.name}
-                {"current" in m && <span className="hub-list__tag">Exporting</span>}
               </li>
             ))}
           </ul>
