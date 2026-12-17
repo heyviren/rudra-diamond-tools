@@ -86,10 +86,13 @@ export default function HomePage() {
             </div>
             <ul className="xhero__trust xin" style={delay(4)}>
               <li>
-                <Icon name="check" /> GST registered
+                <Icon name="check" /> MSME registered
               </li>
               <li>
                 <Icon name="check" /> IEC export licensed
+              </li>
+              <li>
+                <Icon name="check" /> EEPC India member
               </li>
               <li>
                 <Icon name="check" /> Worldwide shipping

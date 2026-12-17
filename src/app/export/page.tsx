@@ -15,7 +15,7 @@ import { absoluteUrl, site } from "@/lib/site";
 export const metadata: Metadata = buildMetadata({
   title: "Diamond Tools Exporter from India – Wholesale & OEM Supply | Rudra",
   description:
-    "Import diamond sieves, loupes, tweezers, ring sizers and grading tools direct from the manufacturer in Gujarat, India. IEC-registered exporter offering wholesale pricing, OEM laser branding and worldwide shipping.",
+    "Import diamond sieves, loupes, tweezers & grading tools direct from an MSME-registered, EEPC India member manufacturer in Gujarat. Wholesale, OEM & worldwide shipping.",
   path: "/export/",
   keywords: [
     "diamond tools exporter India",
@@ -57,7 +57,9 @@ export default function ExportPage() {
             <h2 id="exp-intro">Your manufacturing partner in the world&apos;s diamond capital region</h2>
             <p>
               Vishwa Engineering has made Rudra diamond tools in Navsari, Gujarat since {site.foundingYear}. We are a
-              registered Indian exporter (IEC <code>{site.iec}</code>) supplying importers, wholesalers, distributors,
+              registered Indian exporter (IEC <code>{site.iec}</code>), an MSME registered under Udyam{" "}
+              (<code>{site.udyam}</code>) and a member of the Engineering Export Promotion Council of India (EEPC India),
+              supplying importers, wholesalers, distributors,
               gem laboratories and jewellery brands who want dependable quality at manufacturer prices.
             </p>
             <ul className="checklist">

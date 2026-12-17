@@ -14,6 +14,10 @@ export const site = {
   gstin: "24ANYPP8689F1ZY",
   /** Import Export Code (DGFT) */
   iec: "ANYPP8689F",
+  /** MSME Udyam Registration Number (Govt. of India) */
+  udyam: "UDYAM-GJ-16-0043703",
+  /** Member of the Engineering Export Promotion Council of India */
+  eepc: "EEPC India Member",
   email: "sales@rudradiamondtools.com",
   phones: [
     { display: "+91 98259 07401", tel: "+919825907401" },

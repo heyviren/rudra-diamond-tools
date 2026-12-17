@@ -91,6 +91,8 @@ export function Footer() {
               </li>
               <li>GSTIN: {site.gstin}</li>
               <li>IEC: {site.iec}</li>
+              <li>MSME Udyam: {site.udyam}</li>
+              <li>Member, EEPC India</li>
             </ul>
           </div>
         </div>

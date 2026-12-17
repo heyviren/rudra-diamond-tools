@@ -115,6 +115,8 @@ export function Credentials({ headingId = "cred-title", children }: { headingId?
     ["Established", `${site.foundingYear}, Navsari, Gujarat, India`],
     ["GSTIN", <code key="g">{site.gstin}</code>],
     ["Import Export Code (IEC)", <code key="i">{site.iec}</code>],
+    ["MSME Udyam Registration", <code key="u">{site.udyam}</code>],
+    ["Export council", "Member, EEPC India"],
     ["Business type", "Manufacturer, exporter & supplier"],
     ["Languages", "English, Hindi, Gujarati"],
   ];
@@ -122,12 +124,31 @@ export function Credentials({ headingId = "cred-title", children }: { headingId?
     <section className="section section--soft" aria-labelledby={headingId}>
       <div className="container split split--top">
         <div data-reveal="right">
-          <div className="eyebrow">Verified business details</div>
+          <div className="eyebrow">Government registered · EEPC member</div>
           <h2 id={headingId}>A real, registered manufacturer you can check</h2>
           <p>
             Trust matters when you buy from overseas. Our company registrations are public and verifiable — you can check
-            our GSTIN on the Indian GST portal and our IEC with the Directorate General of Foreign Trade (DGFT).
+            our GSTIN on the Indian GST portal, our IEC with the Directorate General of Foreign Trade (DGFT) and our
+            MSME Udyam registration on the Government of India Udyam portal.
           </p>
+          <ul className="badge-row" aria-label="Registrations and memberships">
+            <li>
+              <strong>MSME</strong>
+              <span>Udyam registered</span>
+            </li>
+            <li>
+              <strong>EEPC</strong>
+              <span>India member</span>
+            </li>
+            <li>
+              <strong>IEC</strong>
+              <span>Licensed exporter</span>
+            </li>
+            <li>
+              <strong>GST</strong>
+              <span>Registered</span>
+            </li>
+          </ul>
           <ul className="checklist">
             <li>Own manufacturing workshop in Maroli, Navsari</li>
             <li>Products sold under our registered Rudra brand</li>

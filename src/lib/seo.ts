@@ -77,6 +77,7 @@ export function siteJsonLd() {
         identifier: [
           { "@type": "PropertyValue", propertyID: "GSTIN", value: site.gstin },
           { "@type": "PropertyValue", propertyID: "IEC", value: site.iec },
+          { "@type": "PropertyValue", propertyID: "Udyam Registration Number (MSME)", value: site.udyam },
         ],
         address: postal(site.workshop),
         hasMap: site.mapsUrl,
@@ -91,6 +92,11 @@ export function siteJsonLd() {
           availableLanguage: ["English", "Hindi", "Gujarati"],
         })),
         brand: { "@type": "Brand", name: site.brand, logo: absoluteUrl(site.logo) },
+        memberOf: {
+          "@type": "Organization",
+          name: "Engineering Export Promotion Council of India (EEPC India)",
+          url: "https://www.eepcindia.org",
+        },
         sameAs: [site.social.facebook, site.social.instagram],
         department: [
           { "@type": "LocalBusiness", name: `${site.legalName} – Office`, address: postal(site.office), telephone: site.phones[1].tel },

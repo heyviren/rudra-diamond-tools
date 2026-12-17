@@ -98,6 +98,10 @@ export default function ContactPage() {
               GSTIN: {site.gstin}
               <br />
               IEC (Import Export Code): {site.iec}
+              <br />
+              MSME Udyam: {site.udyam}
+              <br />
+              Member, EEPC India
             </p>
           </div>
 
