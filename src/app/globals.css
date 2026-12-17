@@ -2967,3 +2967,48 @@ code {
 .exported--light li {
   border: 1px solid var(--line);
 }
+
+/* ---------- Mobile header: keep brand name fully visible ---------- */
+.menu-toggle {
+  flex-shrink: 0;
+}
+@media (max-width: 560px) {
+  .header .container {
+    gap: 0.6rem;
+  }
+  .brand {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .brand img,
+  [data-scrolled] .brand img {
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .brand__text {
+    min-width: 0;
+  }
+  .brand__name {
+    font-size: 0.98rem;
+    white-space: normal;
+    line-height: 1.12;
+  }
+  .brand__sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .brand img,
+  [data-scrolled] .brand img {
+    height: 34px;
+  }
+  .brand__name {
+    font-size: 0.9rem;
+  }
+  .brand__sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.03em;
+  }
+}
