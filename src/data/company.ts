@@ -54,10 +54,16 @@ export const exportSteps = [
   { title: "Dispatch & tracking", text: "We hand over to your chosen courier or freight forwarder and share tracking details until delivery." },
 ] as const;
 
+/** Countries Rudra tools have already been exported to (add more as you ship). */
+export const exportCountries = [
+  { name: "Thailand", flag: "🇹🇭", code: "TH" },
+  { name: "Russia", flag: "🇷🇺", code: "RU" },
+] as const;
+
 export const diamondHubs = ["Antwerp", "Dubai", "Hong Kong", "Tel Aviv", "New York", "Bangkok", "Ramat Gan", "Mumbai"] as const;
 
 export const exportFaqs = [
-  { q: "Do you export diamond tools outside India?", a: "Yes. Vishwa Engineering is a registered exporter with an Import Export Code (IEC). We supply diamond sieves, loupes, tweezers, ring sizers and other tools to buyers outside India and quote delivery to your country." },
+  { q: "Do you export diamond tools outside India?", a: "Yes. Vishwa Engineering is a registered exporter with an Import Export Code (IEC). We already export to buyers in Thailand and Russia, and supply diamond sieves, loupes, tweezers, ring sizers and other tools to any country on request." },
   { q: "What is the minimum order quantity for wholesale or export?", a: "It depends on the product and any customisation. Tell us the items and quantities you need and we will confirm the minimum quantity and best price in our quotation." },
   { q: "Can you put our brand or logo on the tools (OEM / private label)?", a: "Yes. With in-house laser marking we can engrave your logo, brand name or codes on suitable tools such as sieves, tweezers and loupes for private-label supply." },
   { q: "How are international orders shipped?", a: "We pack each order for international transit and ship through courier or air/sea freight as agreed, or hand over to your own freight forwarder. Shipping terms and costs are confirmed in the quotation." },

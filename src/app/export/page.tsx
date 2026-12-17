@@ -6,7 +6,7 @@ import { FaqList } from "@/components/FaqList";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { Credentials, ExportProcess, GlobalReach, WhyGlobal, delay } from "@/components/TrustSections";
+import { Credentials, ExportedTo, ExportProcess, GlobalReach, WhyGlobal, delay } from "@/components/TrustSections";
 import { exportFaqs } from "@/data/company";
 import { products, type ProductCategory } from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
@@ -19,6 +19,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/export/",
   keywords: [
     "diamond tools exporter India",
+    "diamond tools supplier Thailand",
+    "diamond tools supplier Russia",
     "diamond tools supplier for export",
     "import diamond sieves from India",
     "wholesale diamond tools",
@@ -62,6 +64,7 @@ export default function ExportPage() {
               supplying importers, wholesalers, distributors,
               gem laboratories and jewellery brands who want dependable quality at manufacturer prices.
             </p>
+            <ExportedTo light />
             <ul className="checklist">
               <li>Mixed-product orders — combine sieves, loupes, tweezers and sizers in one shipment</li>
               <li>Private label: your logo laser-marked on the tools</li>

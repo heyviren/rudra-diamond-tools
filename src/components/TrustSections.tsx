@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { diamondHubs, exportSteps, globalReasons } from "@/data/company";
+import { diamondHubs, exportCountries, exportSteps, globalReasons } from "@/data/company";
 import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 
@@ -196,6 +196,7 @@ export function GlobalReach({ headingId = "reach-title" }: { headingId?: string 
           <h2 id={headingId}>
             Made in Gujarat, <span className="grad-text">shipped worldwide</span>
           </h2>
+          <ExportedTo />
           <p>
             Navsari sits beside Surat, the world&apos;s largest diamond-cutting centre. We build our tools for that same
             demanding trade — and quote delivery to any destination, including the major diamond hubs:
@@ -218,6 +219,27 @@ export function GlobalReach({ headingId = "reach-title" }: { headingId?: string 
         </div>
       </div>
     </section>
+  );
+}
+
+/** "Already exporting to" proof row with flags. */
+export function ExportedTo({ light = false }: { light?: boolean }) {
+  return (
+    <div className={`exported${light ? " exported--light" : ""}`}>
+      <span className="exported__label">
+        <Icon name="truck" width={16} height={16} /> Already exporting to
+      </span>
+      <ul>
+        {exportCountries.map((c, i) => (
+          <li key={c.code} data-reveal="zoom" style={delay(i, 120)}>
+            <span className="exported__flag" aria-hidden="true">
+              {c.flag}
+            </span>
+            {c.name}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

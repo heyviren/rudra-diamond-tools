@@ -81,7 +81,12 @@ export function siteJsonLd() {
         ],
         address: postal(site.workshop),
         hasMap: site.mapsUrl,
-        areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+        areaServed: [
+          { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "Thailand" },
+          { "@type": "Country", name: "Russia" },
+          "Worldwide",
+        ],
         slogan: site.tagline,
         knowsAbout: ["Diamond tools export", "OEM private label diamond tools", "Diamond sieves", "Diamond grading tools", "Gemstone inspection tools", "Laser marking", "Laser engraving"],
         contactPoint: site.phones.map((p) => ({
