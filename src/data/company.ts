@@ -60,7 +60,17 @@ export const exportCountries = [
   { name: "Russia", flag: "🇷🇺", code: "RU" },
 ] as const;
 
-export const diamondHubs = ["Antwerp", "Dubai", "Hong Kong", "Tel Aviv", "New York", "Bangkok", "Ramat Gan", "Mumbai"] as const;
+/** Countries shown in "shipped worldwide". `current: true` = markets we already export to. */
+export const exportMarkets = [
+  { name: "Thailand", flag: "🇹🇭", current: true },
+  { name: "Russia", flag: "🇷🇺", current: true },
+  { name: "Belgium", flag: "🇧🇪" },
+  { name: "UAE", flag: "🇦🇪" },
+  { name: "Hong Kong", flag: "🇭🇰" },
+  { name: "Israel", flag: "🇮🇱" },
+  { name: "USA", flag: "🇺🇸" },
+  { name: "United Kingdom", flag: "🇬🇧" },
+] as const;
 
 export const exportFaqs = [
   { q: "Do you export diamond tools outside India?", a: "Yes. Vishwa Engineering is a registered exporter with an Import Export Code (IEC). We already export to buyers in Thailand and Russia, and supply diamond sieves, loupes, tweezers, ring sizers and other tools to any country on request." },

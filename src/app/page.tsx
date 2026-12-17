@@ -95,7 +95,7 @@ export default function HomePage() {
                 <Icon name="check" /> EEPC India member
               </li>
               <li>
-                <Icon name="check" /> Exporting to Thailand &amp; Russia
+                <Icon name="check" /> Worldwide shipping
               </li>
               <li>
                 <Icon name="check" /> OEM / private label
