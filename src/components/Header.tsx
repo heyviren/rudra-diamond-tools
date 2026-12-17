@@ -25,6 +25,7 @@ export function Header() {
               <Icon name="pin" /> Navsari, Gujarat, India
             </a>
             <span className="topbar__item topbar__hide-sm">GSTIN: {site.gstin}</span>
+            <span className="topbar__item topbar__hide-sm">IEC: {site.iec}</span>
           </div>
           <div className="topbar__group">
             <a className="topbar__item topbar__hide-sm" href={site.amazonStore} target="_blank" rel="noopener sponsored">

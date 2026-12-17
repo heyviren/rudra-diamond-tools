@@ -12,6 +12,8 @@ export const site = {
     "Rudra Diamond Tools by Vishwa Engineering manufactures diamond sieves, loupes, tweezers, ring sizers and grading tools in Navsari, Gujarat, India, for jewellers and gem professionals since 1995.",
   foundingYear: 1995,
   gstin: "24ANYPP8689F1ZY",
+  /** Import Export Code (DGFT) */
+  iec: "ANYPP8689F",
   email: "sales@rudradiamondtools.com",
   phones: [
     { display: "+91 98259 07401", tel: "+919825907401" },

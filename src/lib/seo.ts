@@ -74,6 +74,10 @@ export function siteJsonLd() {
         email: site.email,
         telephone: site.phones[0].tel,
         taxID: site.gstin,
+        identifier: [
+          { "@type": "PropertyValue", propertyID: "GSTIN", value: site.gstin },
+          { "@type": "PropertyValue", propertyID: "IEC", value: site.iec },
+        ],
         address: postal(site.workshop),
         hasMap: site.mapsUrl,
         areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],

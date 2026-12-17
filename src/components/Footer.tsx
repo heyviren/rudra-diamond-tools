@@ -90,6 +90,7 @@ export function Footer() {
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
               <li>GSTIN: {site.gstin}</li>
+              <li>IEC: {site.iec}</li>
             </ul>
           </div>
         </div>

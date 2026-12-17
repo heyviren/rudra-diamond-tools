@@ -96,6 +96,8 @@ export default function ContactPage() {
             </div>
             <p className="muted" style={{ marginTop: "1rem", fontSize: "0.9rem" }}>
               GSTIN: {site.gstin}
+              <br />
+              IEC (Import Export Code): {site.iec}
             </p>
           </div>
 
