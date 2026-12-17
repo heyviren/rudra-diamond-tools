@@ -745,3 +745,151 @@ code {
 .back .cover__regs {
   margin-top: 10mm;
 }
+
+/* ---------- reference charts ---------- */
+.chartpage .chart-title {
+  margin-bottom: 2mm;
+}
+.chart-intro {
+  color: var(--muted);
+  margin-bottom: 4mm;
+}
+.ch {
+  font-size: 10.5pt;
+  margin: 0 0 2.5mm;
+  color: var(--navy);
+}
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 7mm;
+  margin-top: 3mm;
+}
+.ct {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 7.6pt;
+  line-height: 1;
+  border: 0.3mm solid var(--line);
+  border-radius: 2.5mm;
+  overflow: hidden;
+}
+.ct th {
+  background: var(--brand);
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 7pt;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 2mm 2.5mm;
+}
+.ct td {
+  padding: 0.62mm 2.5mm;
+  border-top: 0.2mm solid #eef0f6;
+}
+.ct tbody tr:nth-child(even) td {
+  background: #f6f7fc;
+}
+.ct td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ct td:not(:first-child) {
+  color: #3a3f50;
+  font-variant-numeric: tabular-nums;
+}
+.ct--dense td {
+  padding: 1.15mm 2.5mm;
+}
+.ct--sets td {
+  padding: 1.6mm 2.5mm;
+  vertical-align: middle;
+}
+.setchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1mm;
+  margin: 0.5mm 1mm 0.5mm 0;
+  padding: 0.7mm 1.8mm 0.7mm 0.7mm;
+  border-radius: 10mm;
+  background: #eef0fb;
+  font-size: 6.8pt;
+  color: var(--muted);
+}
+.setchip b {
+  display: inline-grid;
+  place-items: center;
+  width: 4mm;
+  height: 4mm;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 6.5pt;
+  background: linear-gradient(135deg, var(--mag), var(--vio));
+}
+.chart-note {
+  font-size: 7.2pt;
+  color: var(--muted);
+  margin-top: 2.5mm;
+}
+.flatgrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.2mm;
+}
+.flatgrid span {
+  text-align: center;
+  font-size: 7.6pt;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 1.5mm 0;
+  border-radius: 1.5mm;
+  background: #f6f7fc;
+  border: 0.2mm solid var(--line);
+}
+.pset {
+  margin-top: 3.2mm;
+  border: 0.3mm solid var(--line);
+  border-radius: 3mm;
+  overflow: hidden;
+}
+.pset__bar {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  background: var(--brand);
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 8.4pt;
+  padding: 1.5mm 3mm;
+}
+.pset__code {
+  display: inline-grid;
+  place-items: center;
+  width: 6mm;
+  height: 6mm;
+  border-radius: 1.6mm;
+  background: #fff;
+  color: var(--mag);
+  font-weight: 800;
+}
+.pset__grid {
+  display: grid;
+}
+.pset__grid span {
+  font-size: 7.4pt;
+  text-align: center;
+  padding: 0.7mm 0;
+  border-right: 0.2mm solid #eef0f6;
+  border-top: 0.2mm solid #eef0f6;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}

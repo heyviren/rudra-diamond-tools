@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { exportMarkets, exportSteps, globalReasons } from "../../src/data/company.ts";
 import { products } from "../../src/data/products.ts";
 import { services } from "../../src/data/services.ts";
+import { flatSieveSizes, plateSets, setsBySieveSize, sieveSizes, stonesPerCarat } from "../../src/data/sieveCharts.ts";
 import { formatAddress, site } from "../../src/lib/site.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -198,6 +199,82 @@ pages.push(
 // 4+. Products, two per page
 for (let i = 0; i < products.length; i += 2) {
   pages.push(page("light prodpage", products.slice(i, i + 2).map((p, j) => productBlock(p, i + j)).join('<div class="sep"></div>')));
+}
+
+/* ---------- Diamond sieve reference charts ---------- */
+const chartHead = (eyebrow: string, title: string, intro = "") =>
+  `<div class="eyebrow">${eyebrow}</div><h1 class="ptitle chart-title">${title}</h1>${intro ? `<p class="chart-intro">${intro}</p>` : ""}`;
+
+// 1. Sieve size chart: plate number → size, in three column pairs
+{
+  const third = Math.ceil(sieveSizes.length / 3);
+  const cols = [0, 1, 2].map((k) => sieveSizes.slice(k * third, (k + 1) * third));
+  pages.push(
+    page(
+      "light chartpage",
+      `${chartHead("Reference chart", "Diamond Sieves Size Chart", "Plate numbers and their corresponding sieve sizes for Rudra diamond assorting sieves.")}
+      <div class="tri">${cols
+        .map(
+          (c) => `<table class="ct"><thead><tr><th>Plate No.</th><th>Size</th></tr></thead><tbody>${c
+            .map((r) => `<tr><td>${esc(r.plate)}</td><td>${esc(r.size)}</td></tr>`)
+            .join("")}</tbody></table>`,
+        )
+        .join("")}</div>`,
+    ),
+  );
+}
+
+// 2. Stones per carat + flat diamond sizes + sets available per sieve size
+pages.push(
+  page(
+    "light chartpage",
+    `${chartHead("Reference chart", "Stones per Carat &amp; Flat Diamond Sieves")}
+    <div class="duo">
+      <div>
+        <h2 class="ch">Approximate stones per carat</h2>
+        <table class="ct ct--dense"><thead><tr><th>Plate No.</th><th>Stones / carat</th><th>Points</th></tr></thead><tbody>${stonesPerCarat
+          .map((r) => `<tr><td>${esc(r.plate)}</td><td>${esc(r.perCarat)} ct</td><td>${r.points ? `${esc(r.points)} pts` : "–"}</td></tr>`)
+          .join("")}</tbody></table>
+      </div>
+      <div>
+        <h2 class="ch">Sieve plates for sorting flat diamonds</h2>
+        <div class="flatgrid">${flatSieveSizes.map((f) => `<span>${esc(f)} mm</span>`).join("")}</div>
+        <h2 class="ch" style="margin-top:6mm">Sets available by sieve size</h2>
+        <table class="ct ct--sets"><thead><tr><th>Sieve size</th><th>Plate sets</th></tr></thead><tbody>${setsBySieveSize
+          .map(
+            (r) => `<tr><td>${esc(r.size)}</td><td>${r.sets
+              .map((c) => {
+                const set = plateSets.find((x) => x.code === c);
+                return `<span class="setchip"><b>${c}</b>${set ? set.plates.length : ""}</span>`;
+              })
+              .join("")}</td></tr>`,
+          )
+          .join("")}</tbody></table>
+        <p class="chart-note">Chip shows set letter and number of plates. Big 6&Prime; and 8&Prime; sieves are available in all size chart numbers.</p>
+      </div>
+    </div>`,
+  ),
+);
+
+// 3+. Plate sets A–M, grouped so each page is full but never overflows
+{
+  const groups = [["A", "B", "C", "D", "E"], ["F", "G", "H", "K"], ["I", "J", "L", "M"]];
+  for (const g of groups) {
+    pages.push(
+      page(
+        "light chartpage",
+        `${chartHead("Reference chart", "Diamond Sieves Set of Plate Numbers")}
+        ${g
+          .map((code) => {
+            const set = plateSets.find((x) => x.code === code)!;
+            const perRow = set.plates.length === 21 || set.plates.length === 23 || set.plates.length === 45 ? 12 : 10;
+            return `<section class="pset"><div class="pset__bar"><span class="pset__code">${set.code}</span>${esc(set.title)}</div>
+            <div class="pset__grid" style="grid-template-columns:repeat(${perRow},1fr)">${set.plates.map((n) => `<span>${esc(n)}</span>`).join("")}</div></section>`;
+          })
+          .join("")}`,
+      ),
+    );
+  }
 }
 
 // Services + process
