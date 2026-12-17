@@ -132,7 +132,7 @@ pages.push(
     </div>
     <div class="cover__body">
       <div class="badge-line"><span class="dot"></span>Manufacturer &amp; Exporter · India · Since ${site.foundingYear}</div>
-      <h1>Precision <span class="grad">diamond tools</span>, made in India for the world&rsquo;s diamond trade</h1>
+      <h1>Precision <span class="grad">diamond tools</span>,<br>made in India for the<br>world&rsquo;s diamond trade</h1>
       <p class="cover__lead">Diamond sieves, loupes, tweezers, ring sizers and grading tools by <strong>${esc(site.legalName)}</strong> — supplied factory-direct to jewellers, gem laboratories, importers and brands worldwide.</p>
     </div>
     <div class="cover__img"><img src="${pub("/images/hero-diamond-tools.webp")}" alt=""></div>

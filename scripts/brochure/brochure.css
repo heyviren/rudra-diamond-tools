@@ -231,7 +231,7 @@ code {
   font-size: 10pt;
 }
 .cover__body {
-  margin-top: 22mm;
+  margin-top: 10mm;
 }
 .badge-line {
   display: inline-flex;
@@ -245,7 +245,7 @@ code {
   font-weight: 600;
   font-size: 8pt;
   color: #e5e7ff;
-  margin-bottom: 7mm;
+  margin-bottom: 6mm;
 }
 .badge-line .dot {
   width: 2.2mm;
@@ -254,7 +254,7 @@ code {
   background: #3ee08f;
 }
 .cover h1 {
-  font-size: 33pt;
+  font-size: 29pt;
   line-height: 1.07;
   font-weight: 800;
   max-width: 172mm;
@@ -268,24 +268,26 @@ code {
 .cover__lead strong {
   color: #fff;
 }
+/* Full photo at its natural 892×600 proportions — never cropped. */
 .cover__img {
-  margin: 9mm 0 0;
+  margin: 6mm 0 0;
   border-radius: 6mm;
   overflow: hidden;
   background: #fff;
-  height: 92mm;
+  aspect-ratio: 892 / 600;
+  padding: 2mm;
   box-shadow: 0 10mm 25mm -10mm rgba(0, 0, 0, 0.7);
 }
 .cover__img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .cover__regs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 3mm;
-  margin-top: 8mm;
+  margin-top: 6mm;
 }
 .cover__regs > div {
   border: 0.3mm solid rgba(255, 255, 255, 0.16);
