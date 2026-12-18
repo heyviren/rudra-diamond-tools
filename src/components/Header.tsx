@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
 import { Icon } from "./Icon";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const pathname = usePathname();
@@ -52,15 +53,18 @@ export function Header() {
             </span>
           </Link>
 
-          <button
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="primary-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <Icon name={open ? "close" : "menu"} />
-          </button>
+          <div className="header__actions">
+            <ThemeToggle />
+            <button
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls="primary-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <Icon name={open ? "close" : "menu"} />
+            </button>
+          </div>
 
           <nav id="primary-nav" className="nav" aria-label="Primary" data-open={open}>
             {nav.map((item) => (
