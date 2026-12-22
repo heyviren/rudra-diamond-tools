@@ -47,8 +47,7 @@ export const site = {
   brochure: "/docs/vishwa-engineering-brochure.pdf",
   social: {
     facebook: "https://www.facebook.com/vishwaaengineeringg",
-    instagram: "https://www.instagram.com/vishwaaengg/",
-    instagramRudra: "https://www.instagram.com/_rudra_diamond_tools/",
+    instagram: "https://www.instagram.com/_rudra_diamond_tools/",
   },
   logo: "/images/rudra-logo.png",
 } as const;

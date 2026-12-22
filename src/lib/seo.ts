@@ -102,7 +102,7 @@ export function siteJsonLd() {
           name: "Engineering Export Promotion Council of India (EEPC India)",
           url: "https://www.eepcindia.org",
         },
-        sameAs: [site.social.facebook, site.social.instagram, site.social.instagramRudra],
+        sameAs: [site.social.facebook, site.social.instagram],
         department: [
           { "@type": "LocalBusiness", name: `${site.legalName} – Office`, address: postal(site.office), telephone: site.phones[1].tel },
         ],

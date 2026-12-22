@@ -26,10 +26,7 @@ export function Footer() {
               <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Vishwa Engineering on Facebook">
                 <FacebookIcon />
               </a>
-              <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Vishwa Engineering on Instagram" title="Instagram: @vishwaaengg">
-                <InstagramIcon />
-              </a>
-              <a href={site.social.instagramRudra} target="_blank" rel="noopener" aria-label="Rudra Diamond Tools on Instagram" title="Instagram: @_rudra_diamond_tools">
+              <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Rudra Diamond Tools on Instagram" title="Instagram: @_rudra_diamond_tools">
                 <InstagramIcon />
               </a>
               <a href={site.amazonStore} target="_blank" rel="noopener sponsored" aria-label="Rudra store on Amazon">
