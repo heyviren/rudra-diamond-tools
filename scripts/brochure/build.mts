@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { exportMarkets, exportSteps, globalReasons } from "../../src/data/company.ts";
 import { products } from "../../src/data/products.ts";
 import { services } from "../../src/data/services.ts";
-import { flatSieveSizes, plateSets, setsBySieveSize, sieveSizes, stonesPerCarat } from "../../src/data/sieveCharts.ts";
+import { assortingSets, flatSieveSizes, largeSieveSizes, plateSets, setsBySieveSize, sieveSizes, stonesPerCarat } from "../../src/data/sieveCharts.ts";
 import { formatAddress, site } from "../../src/lib/site.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -85,6 +85,11 @@ const registrations = [
 ];
 
 /* ---------- page helpers ---------- */
+/** Diagonal repeated watermark, drawn above everything (photos included). */
+const watermark = `<div class="wm" aria-hidden="true">${Array.from(
+  { length: 13 },
+  (_, r) => `<p style="margin-left:${r % 2 ? -48 : 0}mm">${`<b>RUDRA DIAMOND TOOLS</b><span>${web}</span>`.repeat(4)}</p>`,
+).join("")}</div>`;
 let pageNo = 0;
 const page = (cls: string, body: string, footer = true) => {
   pageNo++;
@@ -92,7 +97,7 @@ const page = (cls: string, body: string, footer = true) => {
     footer
       ? `<footer class="pfoot"><span>${esc(site.name)} · ${esc(site.legalName)}</span><span>${web}</span><span>${String(pageNo).padStart(2, "0")}</span></footer>`
       : ""
-  }</section>`;
+  }${watermark}</section>`;
 };
 
 const productBlock = (p: (typeof products)[number], i: number) => {
@@ -205,21 +210,32 @@ for (let i = 0; i < products.length; i += 2) {
 const chartHead = (eyebrow: string, title: string, intro = "") =>
   `<div class="eyebrow">${eyebrow}</div><h1 class="ptitle chart-title">${title}</h1>${intro ? `<p class="chart-intro">${intro}</p>` : ""}`;
 
-// 1. Sieve size chart: plate number → size, in three column pairs
+// 1. Sieve size chart: set key, 143 plates in four columns, then larger plates
 {
-  const third = Math.ceil(sieveSizes.length / 3);
-  const cols = [0, 1, 2].map((k) => sieveSizes.slice(k * third, (k + 1) * third));
+  const quarter = Math.ceil(sieveSizes.length / 4);
+  const cols = [0, 1, 2, 3].map((k) => sieveSizes.slice(k * quarter, (k + 1) * quarter));
+  const dot = (n: number) => `<i class="sd sd${n}">${n}</i>`;
   pages.push(
     page(
-      "light chartpage",
-      `${chartHead("Reference chart", "Diamond Sieves Size Chart", "Plate numbers and their corresponding sieve sizes for Rudra diamond assorting sieves.")}
-      <div class="tri">${cols
+      "light chartpage sizepage",
+      `${chartHead("Reference chart", "Diamond Sieves Size Chart", "The coloured number beside each plate shows the smallest set that includes it. Every larger set includes it too.")}
+      <div class="setkey">${assortingSets
         .map(
-          (c) => `<table class="ct"><thead><tr><th>Plate No.</th><th>Size</th></tr></thead><tbody>${c
-            .map((r) => `<tr><td>${esc(r.plate)}</td><td>${esc(r.size)}</td></tr>`)
+          (s) => `<div class="sk sk${s.set}"><span>Set ${s.set}</span><strong>${s.plates}<small>plates</small></strong><div>${assortingSets
+            .filter((x) => x.set <= s.set)
+            .map((x) => dot(x.set))
+            .join("")}</div></div>`,
+        )
+        .join("")}</div>
+      <div class="quad">${cols
+        .map(
+          (c, k) => `<table class="ct sz"><thead><tr><th>No.</th><th>Plate</th><th>mm</th><th>Set</th></tr></thead><tbody>${c
+            .map((r, i) => `<tr><td>${k * quarter + i + 1}</td><td>${esc(r.plate)}</td><td>${esc(r.mm)}</td><td>${dot(r.set)}</td></tr>`)
             .join("")}</tbody></table>`,
         )
-        .join("")}</div>`,
+        .join("")}</div>
+      <h2 class="ch big-h">Larger plates <span>plate number / size in mm</span></h2>
+      <div class="biggrid">${largeSieveSizes.map((r) => `<span><b>${esc(r.plate)}</b>${esc(r.mm)}</span>`).join("")}</div>`,
     ),
   );
 }
@@ -340,6 +356,7 @@ const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Conte
 const pdfPath = join(outDir, "vishwa-engineering-brochure.pdf");
 execFileSync(chrome, [
   "--headless=new",
+  ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []),
   "--disable-gpu",
   "--no-pdf-header-footer",
   "--allow-file-access-from-files",
