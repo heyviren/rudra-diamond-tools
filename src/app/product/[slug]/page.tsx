@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { getProduct, products, relatedProducts } from "@/data/products";
-import { buildMetadata, productJsonLd } from "@/lib/seo";
+import { buildMetadata, productPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={productJsonLd(p)} />
+      <JsonLd data={productPageJsonLd(p)} />
       <PageHero
         title={p.name}
         crumbs={[

@@ -132,20 +132,26 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function productJsonLd(p: Product) {
+/**
+ * Product pages are described as a WebPage, not a schema.org Product: Google reports a
+ * Product without a price, review or rating as invalid, and we sell by quotation.
+ * Switch back to Product (with "offers") if real prices are ever shown on the page.
+ */
+export function productPageJsonLd(p: Product) {
+  const url = absoluteUrl(`/product/${p.slug}/`);
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${absoluteUrl(`/product/${p.slug}/`)}#product`,
-    name: p.name,
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: p.metaTitle,
     description: p.metaDescription,
-    url: absoluteUrl(`/product/${p.slug}/`),
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
+    primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(p.images[0].src), caption: p.images[0].alt },
     image: p.images.map((i) => absoluteUrl(i.src)),
-    category: p.category,
-    brand: { "@type": "Brand", name: site.brand },
-    manufacturer: { "@id": ORG_ID },
-    countryOfOrigin: "IN",
     keywords: p.keywords.join(", "),
+    inLanguage: "en",
   };
 }
 
