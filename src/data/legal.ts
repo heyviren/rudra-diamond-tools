@@ -136,7 +136,7 @@ export const terms: LegalDoc = {
     {
       heading: "Changes to these terms",
       body: [
-        "We may update these terms and will show the new date at the top. The terms in place when your order was confirmed apply to that order."
+        "We may update these terms and will show the new date at the end of this page. The terms in place when your order was confirmed apply to that order."
       ]
     }
   ]
@@ -241,7 +241,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Changes to this policy",
       body: [
-        "We may update this policy when our practices or the law change. The date at the top shows the latest version."
+        "We may update this policy when our practices or the law change. The date at the end of this page shows the latest version."
       ]
     },
     {

@@ -45,7 +45,7 @@ function Body({ lines, doc }: { lines: string[]; doc: LegalDoc }) {
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <>
-      <PageHero title={doc.title} intro={`Last updated: ${doc.updated}`} crumbs={[{ name: doc.title, path: doc.path }]} />
+      <PageHero title={doc.title} crumbs={[{ name: doc.title, path: doc.path }]} />
       <section className="section">
         <div className="container">
           <div className="prose">
@@ -77,6 +77,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
                 </span>
               ))}
             </address>
+            <p style={{ marginTop: "1.5rem", fontSize: "0.8rem", color: "var(--muted)" }}>Last updated: {doc.updated}</p>
           </div>
         </div>
       </section>
