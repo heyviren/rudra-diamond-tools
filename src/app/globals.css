@@ -1280,15 +1280,24 @@ p {
 }
 
 /* ---------- Contact ---------- */
+/* Long select options must not push the form wider than the screen. */
+.field,
+.field select {
+  min-width: 0;
+  max-width: 100%;
+}
+.info-card .card__icon {
+  flex: none;
+}
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 2rem;
   align-items: start;
 }
 @media (max-width: 900px) {
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .info-card {
@@ -1323,12 +1332,12 @@ p {
 }
 .form__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
 }
 @media (max-width: 560px) {
   .form__row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .field {
@@ -2681,7 +2690,7 @@ code {
 /* RFQ section */
 .rfq__grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
@@ -2729,7 +2738,7 @@ code {
 }
 @media (max-width: 960px) {
   .rfq__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

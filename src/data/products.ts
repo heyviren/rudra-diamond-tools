@@ -75,8 +75,8 @@ export const products: Product[] = [
     audience: ["Jewellery workshops", "Gem laboratories", "Diamond traders", "Diamond manufacturing units"],
     images: [
       img("rudra-diamond-sieve-3-r.webp", "Rudra stainless steel diamond sieve set with mesh plates"),
-      img("rudra-diamond-sieve-1-r.webp", "Stack of Rudra diamond sieves for stone size sorting"),
-      img("rudra-diamond-sieve-2-r.webp", "Close-up of Rudra diamond sieve precision mesh"),
+      img("rudra-diamond-sieve-1-r.webp", "Close-up of a Rudra 1.45 mm diamond sieve plate with precision mesh"),
+      img("rudra-diamond-sieve-2-r.webp", "Stack of Rudra diamond sieves with a mesh plate for stone size sorting"),
     ],
     amazon: "https://amzn.to/3SSGINl",
     faqs: [
@@ -130,35 +130,35 @@ export const products: Product[] = [
     category: "Stone Handling",
     metaTitle: "Diamond Washing Jar for Gemstones | Rudra Diamond Tools",
     metaDescription:
-      "Rudra diamond washing jar in durable stainless steel for cleaning diamonds and gemstones. Easy to handle for jewellers, gemologists and traders.",
-    keywords: ["diamond washing jar", "diamond washing cup", "gemstone cleaning cup", "stainless steel washing jar"],
-    summary: "A stainless steel washing cup that keeps small stones together safely during cleaning.",
+      "Rudra diamond washing jar: a glass jar with a stainless steel lid and mesh basket for cleaning diamonds and gemstones. Easy to handle for jewellers, gemologists and traders.",
+    keywords: ["diamond washing jar", "diamond washing cup", "gemstone cleaning cup", "glass diamond washing jar"],
+    summary: "A glass washing jar with a stainless steel lid and mesh basket that keeps small stones together safely during cleaning.",
     intro:
-      "The Rudra diamond washing jar gives jewellers and gem traders a stainless steel vessel for cleaning diamonds and gemstones. Its simple cup form keeps small stones together during cleaning, so lots stay separate and nothing is lost.",
+      "The Rudra diamond washing jar is a glass jar with a stainless steel lid and a removable stainless steel mesh basket for cleaning diamonds and gemstones. The basket keeps small stones together during cleaning and lifts out when you are done.",
     features: [
-      "Stainless steel construction for regular professional use",
-      "Cup shape holds small stones securely during cleaning",
+      "Clear glass jar with a stainless steel lid",
+      "Removable stainless steel mesh basket holds small stones during cleaning",
       "Useful for jewellers, gemologists and diamond traders",
       "Easy to rinse, dry and store between jobs",
     ],
     sections: [
       {
-        heading: "Use the cup with care",
+        heading: "Use the jar with care",
         paragraphs: [
-          "Check the stones and choose a suitable cleaning method before you begin. Place only the items you intend to clean into the cup, keep the work area clear and use a stable surface.",
+          "Check the stones and choose a suitable cleaning method before you begin. Place only the items you intend to clean into the basket, keep the work area clear and use a stable surface.",
           "Cleaning needs vary between stones, so confirm that your method suits each gemstone and avoid unapproved chemicals or temperatures. After cleaning, check each stone and return it to the right tray, keeping different lots separate.",
         ],
       },
     ],
     audience: ["Jewellery workshops", "Gem traders", "Retail jewellers", "Diamond offices"],
     images: [
-      img("rudra-diamond-washing-jar-1-r.webp", "Rudra stainless steel diamond washing jar"),
-      img("rudra-diamond-washing-jar-4-r.webp", "Rudra diamond washing cup for gemstone cleaning"),
-      img("rudra-diamond-washing-jar-2-r.webp", "Rudra diamond washing cup – top view"),
+      img("rudra-diamond-washing-jar-1-r.webp", "Rudra diamond washing jar – glass jar with stainless steel lid and mesh basket"),
+      img("rudra-diamond-washing-jar-4-r.webp", "Rudra diamond washing jar open, showing the removable stainless steel mesh basket"),
+      img("rudra-diamond-washing-jar-2-r.webp", "Rudra diamond washing jar box packaging"),
     ],
     amazon: "https://amzn.to/3IgHIpC",
     faqs: [
-      { q: "What is a diamond washing jar made of?", a: "The Rudra diamond washing jar is made of stainless steel, which is durable, easy to clean and suitable for regular professional use." },
+      { q: "What is a diamond washing jar made of?", a: "The jar is glass. The lid and the removable mesh basket inside are stainless steel." },
     ],
   },
   {
