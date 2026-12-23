@@ -33,6 +33,11 @@ export function ScrollFx() {
       .forEach((el) => {
         if (!el.closest("[data-reveal]") && !el.querySelector("[data-reveal]")) el.setAttribute("data-reveal", "");
       });
+    // Blocks taller than the screen are shown at once: on long pages (e.g. the legal texts)
+    // the observer's 12% threshold can be more than a phone screen, so they would never appear.
+    document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((el) => {
+      if (el.offsetHeight > window.innerHeight * 1.5) el.classList.add("is-in");
+    });
     const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
     if (reduce || !("IntersectionObserver" in window)) {
       reveals.forEach((el) => el.classList.add("is-in"));
