@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
         destination: "/docs/vishwa-engineering-brochure.pdf",
         permanent: true,
       },
+      // Product photos were renamed with an "-r" suffix when the ® mark was added
+      // (images are cached as immutable, so changed photos need new names)
+      {
+        source: "/images/products/:name((?!rudra-mobile-stand)[a-z-]+-\\d).:ext(webp|jpg|png)",
+        destination: "/images/products/:name-r.:ext",
+        permanent: true,
+      },
       { source: "/home", destination: "/", permanent: true },
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/feed", destination: "/", permanent: true },
