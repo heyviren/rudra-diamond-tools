@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { legalDocs } from "@/data/legal";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { formatAddress, nav, site } from "@/lib/site";
@@ -101,6 +102,13 @@ export function Footer() {
           <span>
             © {year} {site.legalName}. All rights reserved. Rudra® is a brand of {site.legalName}.
           </span>
+          <nav className="footer__legal" aria-label="Footer – legal">
+            {legalDocs.map((d) => (
+              <Link key={d.path} href={d.path}>
+                {d.title}
+              </Link>
+            ))}
+          </nav>
           <span>Diamond Tools Manufacturer in Navsari, Gujarat, India</span>
         </div>
       </div>

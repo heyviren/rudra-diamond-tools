@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { legalDocs } from "@/data/legal";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { buildMetadata } from "@/lib/seo";
@@ -25,6 +26,11 @@ export default function SiteMapPage() {
               {nav.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href}>{n.label}</Link>
+                </li>
+              ))}
+              {legalDocs.map((d) => (
+                <li key={d.path}>
+                  <Link href={d.path}>{d.title}</Link>
                 </li>
               ))}
             </ul>

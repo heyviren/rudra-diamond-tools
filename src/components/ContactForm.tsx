@@ -1,6 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
+import Link from "next/link";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { site } from "@/lib/site";
@@ -126,7 +127,7 @@ export function ContactForm({ defaultInterest = "", defaultBuyer = "" }: { defau
           Send via Email
         </button>
       </div>
-      <p className="form__note">Your details are only used to respond to your enquiry.</p>
+      <p className="form__note">Your details are only used to respond to your enquiry. See our <Link href="/privacy-policy/">Privacy Policy</Link>.</p>
     </form>
   );
 }

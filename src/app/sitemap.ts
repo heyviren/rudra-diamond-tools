@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { legalDocs } from "@/data/legal";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { absoluteUrl } from "@/lib/site";
@@ -24,5 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/about-us/", 0.6),
     page("/contact-us/", 0.6),
     page("/site-map/", 0.3, "yearly"),
+    ...legalDocs.map((d) => page(d.path, 0.3, "yearly")),
   ];
 }

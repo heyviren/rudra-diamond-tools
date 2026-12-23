@@ -1452,6 +1452,11 @@ p {
   width: 18px;
   height: 18px;
 }
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+}
 .footer__bottom {
   margin-top: 3.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
