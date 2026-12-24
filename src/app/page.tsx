@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { FaqList } from "@/components/FaqList";
+import { HeroDiamond } from "@/components/HeroDiamond";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
@@ -103,7 +104,7 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div className="xhero__visual xin" style={delay(2)}>
+          <div className="xhero__visual xhero__visual--gem xin" style={delay(2)}>
             <div className="xhero__ring" aria-hidden="true" />
             <div className="xhero__ring xhero__ring--2" aria-hidden="true" />
             <div className="xhero__card" data-parallax="0.06">
@@ -135,17 +136,7 @@ export default function HomePage() {
                 IEC {site.iec}
               </span>
             </div>
-            <svg className="xhero__gem" viewBox="0 0 120 100" aria-hidden="true">
-              <defs>
-                <linearGradient id="gem-g" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#ffffff" />
-                  <stop offset=".5" stopColor="#ff7cc4" />
-                  <stop offset="1" stopColor="#6d7bff" />
-                </linearGradient>
-              </defs>
-              <path d="M30 5h60l25 28-55 62L5 33z" fill="url(#gem-g)" opacity=".9" />
-              <path d="M5 33h110M30 5l15 28 15 62 15-62 15-28M45 33 60 5l15 28" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1.5" />
-            </svg>
+            <HeroDiamond />
           </div>
         </div>
         <a href="#after-hero" className="scroll-cue" aria-label="Scroll to content">
