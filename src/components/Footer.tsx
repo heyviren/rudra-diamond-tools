@@ -110,6 +110,12 @@ export function Footer() {
             ))}
           </nav>
           <span>Diamond Tools Manufacturer in Navsari, Gujarat, India</span>
+          <span>
+            Developed by{" "}
+            <a href="https://theothermatter.com" target="_blank" rel="noopener">
+              Other Matter
+            </a>
+          </span>
         </div>
       </div>
     </footer>
