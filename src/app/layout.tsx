@@ -15,8 +15,10 @@ import "./globals.css";
  * - Automatic night mode: follows the device's light/dark setting (prefers-color-scheme),
  *   and switches live when the device does (e.g. at sunset on phones set to "Automatic").
  * - A choice made with the header toggle (localStorage "theme") overrides it.
+ * - Declares the active scheme to the browser (color-scheme): "dark" at night, "only light" by day, so
+ *   Safari's Adaptive Dark Mode and Chrome's Auto Dark don't paint their own dark filter over the site.
  */
-const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('fx');var m=window.matchMedia('(prefers-color-scheme: dark)');function a(){var p=d.dataset.themeForce;try{p=localStorage.getItem('theme')||p}catch(e){}if(p!=='light'&&p!=='dark')p='auto';var t=p==='auto'?(m.matches?'dark':'light'):p;d.dataset.themePref=p;d.dataset.theme=t;d.style.colorScheme=t}a();window.__applyTheme=a;if(m.addEventListener)m.addEventListener('change',a);else if(m.addListener)m.addListener(a);window.addEventListener('storage',function(e){if(e.key==='theme')a()})})()`;
+const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('fx');var m=window.matchMedia('(prefers-color-scheme: dark)');function a(){var p=d.dataset.themeForce;try{p=localStorage.getItem('theme')||p}catch(e){}if(p!=='light'&&p!=='dark')p='auto';var t=p==='auto'?(m.matches?'dark':'light'):p;d.dataset.themePref=p;d.dataset.theme=t;var c=t==='dark'?'dark':'only light';d.style.colorScheme=c;var e=document.querySelector('meta[name=color-scheme]');if(e)e.content=c}a();document.addEventListener('DOMContentLoaded',a);window.__applyTheme=a;if(m.addEventListener)m.addEventListener('change',a);else if(m.addListener)m.addListener(a);window.addEventListener('storage',function(e){if(e.key==='theme')a()})})()`;
 
 // Self-hosted at build time by next/font: no render-blocking Google Fonts request.
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat", display: "swap" });
@@ -51,6 +53,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0b0f2e",
+  // Tells browsers the site has its own dark theme; the head script narrows it to the active one.
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
