@@ -22,7 +22,7 @@ export const services: Service[] = [
     name: "Laser Engraving Service",
     metaTitle: "Laser Engraving Service in Navsari, Gujarat | Vishwa Engineering",
     metaDescription:
-      "Precision laser engraving on metal, plastic, wood, glass and acrylic by Vishwa Engineering, Navsari. Custom designs, logos and text for single items or bulk orders.",
+      "Precision laser engraving on metal, plastic, wood, glass and acrylic by Vishwa Engineering, Navsari. Custom designs, logos and text, single items or bulk.",
     keywords: ["laser engraving service", "laser engraving Navsari", "laser engraving Gujarat", "custom laser engraving", "metal engraving"],
     summary:
       "Finely detailed, permanent engravings on metals, plastics, wood, glass and acrylic — from single pieces to bulk runs.",
@@ -50,9 +50,9 @@ export const services: Service[] = [
   {
     slug: "laser-marking-service",
     name: "Laser Marking Service",
-    metaTitle: "Laser Marking Service for Jewellery & Industry | Vishwa Engineering",
+    metaTitle: "Laser Marking for Jewellery & Industry | Vishwa Engineering",
     metaDescription:
-      "Laser marking on gold, silver, platinum, stainless steel, aluminium and titanium. Logos, serial numbers and barcodes with high precision by Vishwa Engineering, Gujarat.",
+      "Laser marking on gold, silver, platinum, stainless steel, aluminium and titanium: logos, serial numbers and barcodes, precisely marked by Vishwa Engineering.",
     keywords: ["laser marking service", "jewellery laser marking", "gold laser marking", "serial number marking", "laser marking Gujarat"],
     summary:
       "High-precision marking of logos, serial numbers and barcodes on precious and industrial metals, plastics and ceramics.",

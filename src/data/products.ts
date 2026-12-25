@@ -125,12 +125,12 @@ export const products: Product[] = [
   },
   {
     slug: "diamond-washing-jar",
-    name: "Rudra Diamond Washing Cup",
+    name: "Rudra Diamond Washing Jar",
     shortName: "Diamond Washing Jar",
     category: "Stone Handling",
     metaTitle: "Diamond Washing Jar for Gemstones | Rudra Diamond Tools",
     metaDescription:
-      "Rudra diamond washing jar: a glass jar with a stainless steel lid and mesh basket for cleaning diamonds and gemstones. Easy to handle for jewellers, gemologists and traders.",
+      "Rudra diamond washing jar: a glass jar with a stainless steel lid and mesh basket for cleaning diamonds and gemstones, made for jewellers and gem traders.",
     keywords: ["diamond washing jar", "diamond washing cup", "gemstone cleaning cup", "glass diamond washing jar"],
     summary: "A glass washing jar with a stainless steel lid and mesh basket that keeps small stones together safely during cleaning.",
     intro:
@@ -456,7 +456,7 @@ export const products: Product[] = [
     category: "Sorting & Grading",
     metaTitle: "Diamond Flat Sieves for Grading | Rudra Diamond Tools",
     metaDescription:
-      "Precision diamond flat sieves by Rudra for accurate gemstone grading and sorting. Durable stainless steel tools for jewellers, gemologists and diamond professionals.",
+      "Precision diamond flat sieves by Rudra for accurate gemstone grading and sorting. Durable stainless steel for jewellers, gemologists and diamond traders.",
     keywords: ["diamond flat sieves", "flat sieve plates", "diamond sorting plates", "diamond grading sieves"],
     summary: "Flat stainless steel sieve plates with uniform perforations for consistent size sorting.",
     intro:

@@ -13,9 +13,9 @@ import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Diamond Tools Exporter from India – Wholesale & OEM Supply | Rudra",
+  title: "Diamond Tools Exporter from India – Wholesale & OEM | Rudra",
   description:
-    "Import diamond sieves, loupes, tweezers & grading tools direct from an MSME-registered, EEPC India member manufacturer in Gujarat. Wholesale, OEM & worldwide shipping.",
+    "Import diamond sieves, loupes, tweezers and grading tools direct from an MSME-registered, EEPC India member manufacturer. Wholesale, OEM, worldwide shipping.",
   path: "/export/",
   keywords: [
     "diamond tools exporter India",

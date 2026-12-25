@@ -1620,6 +1620,18 @@ main {
     filter: blur(8px);
   }
 }
+/* Hero headings and intro text are the page's Largest Contentful Paint. Search engines only count
+   them as shown once they are visible, so they rise and sharpen in without ever starting invisible. */
+@keyframes x-rise {
+  from {
+    transform: translateY(28px);
+    filter: blur(8px);
+  }
+}
+.xhero h1.xin,
+.xhero .xhero__lead.xin {
+  animation-name: x-rise;
+}
 
 [data-parallax] {
   transform: translate3d(0, var(--py, 0px), 0);
@@ -2858,6 +2870,10 @@ code {
 .page-hero h1 {
   animation-delay: 0.1s;
   max-width: 900px;
+}
+.page-hero h1,
+.page-hero p {
+  animation-name: x-rise;
 }
 .page-hero p {
   animation-delay: 0.22s;
