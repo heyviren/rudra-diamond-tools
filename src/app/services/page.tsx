@@ -9,7 +9,7 @@ import { buildMetadata, itemListJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Laser Marking & Engraving Services | Vishwa Engineering, Navsari",
   description:
-    "Professional laser engraving, laser marking and laser marking job works by Vishwa Engineering, Navsari, Gujarat. Precise, permanent marking for jewellery and industrial parts.",
+    "Laser engraving, laser marking and laser marking job works by Vishwa Engineering, Navsari, Gujarat. Precise, permanent marks for jewellery and industrial parts.",
   path: "/services/",
   keywords: ["laser marking service", "laser engraving service", "laser marking job work", "laser marking Navsari", "laser engraving Gujarat"],
   image: "/images/services/laser-marking-service.webp",

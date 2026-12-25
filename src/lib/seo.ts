@@ -3,6 +3,8 @@ import { absoluteUrl, site, type Address } from "./site";
 import type { Faq, Product } from "@/data/products";
 import type { Service } from "@/data/services";
 
+const DEFAULT_SHARE_IMAGE = "/opengraph-image";
+
 interface PageSeo {
   title: string;
   description: string;
@@ -16,7 +18,11 @@ interface PageSeo {
 /** Builds complete per-page metadata: canonical, Open Graph, Twitter, keywords. */
 export function buildMetadata({ title, description, path, keywords, image, absoluteTitle = true }: PageSeo): Metadata {
   const url = absoluteUrl(path);
-  const images = image ? [{ url: image, alt: title }] : undefined;
+  // A page that sets its own openGraph replaces the inherited one, image included, so fall back to the
+  // site-wide branded share image (app/opengraph-image.tsx) when a page has no photo of its own.
+  const images = image
+    ? [{ url: image, alt: title }]
+    : [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630, alt: `${site.name} – Diamond Tools Manufacturer in India` }];
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -29,13 +35,13 @@ export function buildMetadata({ title, description, path, keywords, image, absol
       description,
       siteName: site.name,
       locale: "en_IN",
-      ...(images && { images }),
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image && { images: [image] }),
+      images: [image ?? DEFAULT_SHARE_IMAGE],
     },
   };
 }

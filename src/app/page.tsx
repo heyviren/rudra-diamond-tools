@@ -16,9 +16,9 @@ import { buildMetadata, itemListJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Diamond Tools Manufacturer & Exporter in India | Rudra Diamond Tools",
+  title: "Diamond Tools Manufacturer & Exporter in India | Rudra",
   description:
-    "Rudra Diamond Tools by Vishwa Engineering — manufacturer & exporter of diamond sieves, loupes, tweezers, ring sizers and grading tools from Gujarat, India since 1995. Wholesale, OEM & worldwide shipping.",
+    "Manufacturer & exporter of diamond sieves, loupes, tweezers, ring sizers and grading tools from Gujarat, India since 1995. Wholesale, OEM, worldwide shipping.",
   path: "/",
   keywords: [
     "diamond tools manufacturer",

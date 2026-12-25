@@ -9,7 +9,7 @@ import { buildMetadata, itemListJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Diamond Grading Tools & Sieves | Rudra Diamond Tools",
   description:
-    "Browse Rudra diamond grading tools: diamond sieves, flat sieves, loupes, eye glasses, tweezers, holders, ring sizers and more — made by Vishwa Engineering, Gujarat, since 1995.",
+    "Browse Rudra diamond grading tools: sieves, flat sieves, loupes, eye glasses, tweezers, holders, ring sizers and more, made in Gujarat, India since 1995.",
   path: "/products/",
   keywords: ["diamond grading tools", "diamond sieves", "diamond loupe", "diamond tweezers", "ring sizer", "jewellery tools India"],
   image: "/images/hero-diamond-tools.webp",
