@@ -8,6 +8,7 @@ import { Icon, WhatsAppIcon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
+import { SieveCharts } from "@/components/SieveCharts";
 import { getProduct, products, relatedProducts } from "@/data/products";
 import { buildMetadata, productPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -120,18 +121,26 @@ export default async function ProductPage({ params }: Props) {
                 <li key={a}>{a}</li>
               ))}
             </ul>
-            <h3 style={{ fontSize: "1.05rem" }}>Bulk &amp; export orders</h3>
+            <h3 style={{ fontSize: "1.05rem" }}>Wholesale, export &amp; private label</h3>
+            <ul className="checklist checklist--sm">
+              <li>Factory-direct {p.shortName.toLowerCase()} supply from Navsari, Gujarat, since {site.foundingYear}</li>
+              <li>Bulk orders across India and export worldwide</li>
+              <li>Your logo or brand laser-marked in-house for private-label orders</li>
+              <li>Every piece checked before dispatch</li>
+            </ul>
             <p>
-              We supply in bulk across India and for export. Call{" "}
-              <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a> or email{" "}
-              <a href={`mailto:${site.email}`}>{site.email}</a>.
+              Call <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>, email{" "}
+              <a href={`mailto:${site.email}`}>{site.email}</a> or see{" "}
+              <Link href="/export/">ordering for global buyers</Link>.
             </p>
           </aside>
         </div>
       </section>
 
+      {p.charts && <SieveCharts kind={p.charts} />}
+
       {p.faqs.length > 0 && (
-        <section className="section">
+        <section className={`section${p.charts ? " section--soft" : ""}`}>
           <div className="container">
             <div className="section-head section-head--center">
               <div className="eyebrow">FAQ</div>
@@ -142,7 +151,7 @@ export default async function ProductPage({ params }: Props) {
         </section>
       )}
 
-      <section className={`section${p.faqs.length ? " section--soft" : ""}`}>
+      <section className={`section${p.faqs.length && !p.charts ? " section--soft" : ""}`}>
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Related Products</div>
