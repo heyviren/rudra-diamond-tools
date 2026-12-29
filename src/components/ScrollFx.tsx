@@ -20,6 +20,8 @@ export function ScrollFx() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // Tells the inline script in layout.tsx that reveals are running, so it keeps .fx on.
+    (window as Window & { __fxReady?: boolean }).__fxReady = true;
     const root = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: (() => void)[] = [];

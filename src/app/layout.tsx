@@ -12,11 +12,13 @@ import "./globals.css";
 /*
  * Runs before first paint so there is never a flash of the wrong theme.
  * - Adds .fx (scroll-reveal styles only apply when JS runs).
+ *   If the page has loaded but ScrollFx never started (script files blocked or failed, as can
+ *   happen with crawlers), .fx is removed again so no content stays invisible.
  * - Automatic night mode: follows the device's light/dark setting (prefers-color-scheme),
  *   and switches live when the device does (e.g. at sunset on phones set to "Automatic").
  * - A choice made with the header toggle (localStorage "theme") overrides it.
  */
-const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('fx');var m=window.matchMedia('(prefers-color-scheme: dark)');function a(){var p=d.dataset.themeForce;try{p=localStorage.getItem('theme')||p}catch(e){}if(p!=='light'&&p!=='dark')p='auto';var t=p==='auto'?(m.matches?'dark':'light'):p;d.dataset.themePref=p;d.dataset.theme=t;d.style.colorScheme=t}a();window.__applyTheme=a;if(m.addEventListener)m.addEventListener('change',a);else if(m.addListener)m.addListener(a);window.addEventListener('storage',function(e){if(e.key==='theme')a()})})()`;
+const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('fx');window.addEventListener('load',function(){setTimeout(function(){if(!window.__fxReady)d.classList.remove('fx')},1500)});var m=window.matchMedia('(prefers-color-scheme: dark)');function a(){var p=d.dataset.themeForce;try{p=localStorage.getItem('theme')||p}catch(e){}if(p!=='light'&&p!=='dark')p='auto';var t=p==='auto'?(m.matches?'dark':'light'):p;d.dataset.themePref=p;d.dataset.theme=t;d.style.colorScheme=t}a();window.__applyTheme=a;if(m.addEventListener)m.addEventListener('change',a);else if(m.addListener)m.addListener(a);window.addEventListener('storage',function(e){if(e.key==='theme')a()})})()`;
 
 // Self-hosted at build time by next/font: no render-blocking Google Fonts request.
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat", display: "swap" });
